@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.2.6 - 2026-12-11
+
+- Spec sync rule: new "Đồng bộ đặc tả khi đổi quyền hoặc menu" section in SKILL.md (from the BA Zone post, approved 11/12/2026). When a new spec changes permissions or menus, read the source code to check the real permissions, update the menu/permission matrix in the old spec to match, and log the change in the project's tracking file. Old and new specs must never disagree about the same permission or menu.
+
+## 3.2.5 - 2026-12-05
+
+- Permissions as a standalone workflow: new `workflows/04b-phan-quyen.md` — the executable permissions procedure for every app (12 steps: read the mandatory references, build the permission catalogue, group into functions, grant/revoke rules, fail-closed approval flows with maker-checker by user, two separated admin layers, data scope + AI data catalogue, deny-wins precedence, anti self-grant and anti permission-creep, single authorization layer + effective-permission inspector + append-only audit, mandatory T1–T12 tests, review checklist) plus 4 templates (`PERMISSION-MATRIX.md`, `FUNCTION-DEFINITION.md`, `APPROVAL-FLOW-STEP.md`, `PERMISSION-GRANT-REQUEST.md`). Phase 04 step 4 now routes all permissions design through 04b. TLB's 53 permissions / 7 functions are the reference example, not the shared catalogue. The workflow and templates apply to every app built with this skill.
+
+## 3.2.4 - 2026-12-05
+
+- Two admin layers, separated (Lark Đ-02, decided 2026-12-05): layer 1 is the Admin Console — system/tenant administration (users, groups, permission grants, system settings, system audit log, `he_thong.*` permissions). Layer 2 is per-application/flow administration — flow administrator (process administrator) managing one flow or module and its data (`<feature>.quan_tri`). The layers are strictly separate: a system admin does not automatically see business data (proposals, transactions, contracts, payroll, anonymous feedback, AI logs) without the data-view permission, and a flow admin cannot manage users, groups, permissions or system settings. Each approval flow has its own flow admin (a user/group granted that flow's admin permission). Optional lock (from Lark): a flow can be locked so even system admins cannot manage its flows and data — only its flow admin can.
+
+## 3.2.3 - 2026-12-05
+
+- Permissions scope is universal: the permissions system in the "Phân quyền" section applies to EVERY app built with this skill, not only TLB-Treasury. TLB is the first application and the reference example in the detailed report; the 53 permissions / 7 functions in that report are TLB's application of the model. No per-app permission law; a new app reuses the section plus the report and only swaps the feature/permission catalogue for its own domain.
+
+## 3.2.2 - 2026-12-05
+
+- Permissions model, detailed reference: the "Phân quyền" section in SKILL.md now points to the detailed permissions report `~/workspace/your_files/treasury-agriseco/bao-cao-phan-quyen-chi-tiet.md` (29.705 words, 05/12/2026) as the mandatory reference to read before designing or reviewing any permissions module. The section adds the rules from the report: deny-wins precedence (explicit deny beats any allow; default deny), permission naming `<feature>.<action>`, data scope also granted per user/group (never by title), the AI data catalogue as the single filter for all AI data paths (Mật documents and private records locked), no self-granting (a permissions admin cannot grant permissions to themselves), anti permission-creep rules (direct grants expire by default; quarterly review; revoke everything on the day a user leaves), and the 12 mandatory test scenarios T1–T12. The skill must be invoked whenever working on permissions.
+
+## 3.2.1 - 2026-12-05
+
+- Permissions model: new "Phân quyền — theo tính năng, theo user, theo nhóm user" section in SKILL.md. Every permission is per-feature, granted to a user or user group; titles mean nothing (a janitor granted the edit permission can edit; a CEO stripped of permissions has no more rights than a janitor on the system). A function (admin, control...) is a group of related feature permissions — granting that group to a user/group makes them perform the function; there is no person named "admin". Never ask who holds a title; propose the permission setup instead. Modelled on Safin Core and Synology permissions.
+
+## 3.2.0 - 2026-12-05
+
+- Feature discussion is now part of the skill: new "Thảo luận tính năng — vai trò chuyên gia" section in SKILL.md. Every feature discussion starts with triage (workflows/00-triage.md), runs through 01-discovery, 02-business-analysis, 03-product-planning and 04-architecture before UI/UX and development, and Muse acts as an expert — researching first, proposing better/newer options with counter-argument (reasons for, reasons against, at least one alternative with trade-offs) on every proposal, never merely accepting a Product Owner decision. The Product Owner's decision remains final after full counter-argument, and is recorded in DECISIONS.md. The skill must be invoked for feature discussions as well as for coding.
+
 ## 3.1.0 - 2026-11-11
 
 - Living handover: SKILL.md now requires a living handover file in the project repo, updated, committed and pushed at every handover point, including end of session, context over 70 percent, token exhaustion, blocked work and before handing work to another agent. The pattern follows the agent-handoff convention: freeze work first, verify against git status and the current branch, and regenerate the file at each handover instead of appending forever.

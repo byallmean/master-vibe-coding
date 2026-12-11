@@ -16,7 +16,7 @@ Chọn kiến trúc và công nghệ dựa trên bằng chứng, thiết kế da
 1. Đánh giá công nghệ theo yêu cầu, quy mô, chi phí và bảo trì
 2. Thiết kế hệ thống theo module
 3. Thiết kế database, ERD và API
-4. Thiết kế xác thực, phân quyền và tích hợp
+4. Thiết kế xác thực, phân quyền và tích hợp — phần phân quyền chạy theo workflows/04b-phan-quyen.md (đọc báo cáo tham chiếu bắt buộc trước), không thiết kế phân quyền ngoài workflow đó
 5. Vẽ sơ đồ luồng dữ liệu và làm threat modeling theo STRIDE cho từng luồng, ghi vào templates/THREAT-MODEL.md. Mỗi mối đe dọa ghi rõ attacker làm được gì cụ thể, mức độ nghiêm trọng và biện pháp giảm thiểu. Mỗi đe dọa Critical phải có biện pháp trước khi chốt kiến trúc.
 6. Viết ADR và đánh giá rủi ro kỹ thuật
 

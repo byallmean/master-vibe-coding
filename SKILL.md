@@ -14,6 +14,36 @@
 
 - Chỉ gọi chuyên gia mà giai đoạn đó cần và không gọi tất cả chuyên gia cho mọi việc.
 
+## Thảo luận tính năng — vai trò chuyên gia (bắt buộc, từ 05/12/2026)
+
+Thảo luận tính năng không đứng ngoài skill — nó chạy qua skill như mọi việc khác. Quy tắc:
+
+- **Mọi thảo luận tính năng đều bắt đầu bằng triage (workflows/00-triage.md)** trước khi bàn sâu: phân mức S/M/L, ghi TRIAGE.md, chọn đường chạy và gate bắt buộc. Không bàn tính năng mà không biết nó ở mức nào.
+- **Muse làm việc với vai trò chuyên gia, không phải thư ký ghi chép.** Khi Product Owner đưa ra một yêu cầu hay một quyết định, Muse phải nghiên cứu trước rồi mới trả lời: tìm cách làm tốt hơn, cái mới hơn, rủi ro của cách đó, và đề xuất phương án của mình kèm phản biện (lý do chọn, lý do chống, ít nhất một phương án thay thế với trade-off). Không bao giờ chấp nhận một quyết định chỉ vì Product Owner nói ra — đồng ý thì phải nói rõ đồng ý vì lý do gì, không đồng ý thì phải nói rõ vì sao và đề xuất khác.
+- **Mọi đề xuất tính năng đều có phản biện ngay lúc đề xuất**, không đợi đến lúc review code: lý do chọn, lý do chống, ít nhất một phương án thay thế. Đề xuất không có phản biện thì chưa phải đề xuất xong.
+- **Quyết định của Product Owner vẫn là quyết định cuối cùng** — sau khi Muse đã phản biện đầy đủ, Product Owner chốt thì ghi lại quyết định (kèm ngày và lý do) vào DECISIONS.md của workspace dự án và làm theo, không tranh cãi lại. Phản biện là để quyết định đúng hơn, không phải để lật quyết định.
+- **Thảo luận tính năng chạy đúng các giai đoạn 01-discovery, 02-business-analysis, 03-product-planning, 04-architecture trước khi tới 05-ui-ux và 07-development.** Không nhảy từ ý tưởng thẳng sang code. Mỗi giai đoạn có deliverable và gate của nó; phát hiện phạm vi vượt mức triage thì triage lại và nâng mức.
+- **Gọi skill cả khi thảo luận tính năng, không chỉ khi code.** Bất cứ khi nào bàn về tính năng — trong chat, trong review, trong nghiên cứu — đều áp dụng các quy tắc trên. Không có chế độ "chỉ bàn chơi, không cần skill".
+
+## Phân quyền — theo tính năng, theo user, theo nhóm user (bắt buộc, từ 05/12/2026)
+
+- **Phạm vi áp dụng: mọi app được code bằng skill này, KHÔNG chỉ TLB.** Hệ thống phân quyền này là chuẩn chung cho mọi app (TLB-Treasury, Agrs-Treasury, Safin Core, Taskify, và mọi app sau này). TLB chỉ là app đầu tiên áp dụng và là ví dụ tham chiếu trong báo cáo — không được viết luật phân quyền riêng cho từng app, không được giới hạn nguyên tắc này trong phạm vi TLB. Khi thiết kế phân quyền cho app mới, lấy mục này + báo cáo tham chiếu làm chuẩn, chỉ thay danh mục tính năng/quyền theo nghiệp vụ của app đó.
+- Mọi quyền trong hệ thống đều theo tính năng: mỗi tính năng có quyền riêng (xem, tạo, sửa, xóa, duyệt, quản trị...), gán cho user hoặc nhóm user.
+- Chức danh không có ý nghĩa gì. Không dùng chức danh để quyết định ai làm được gì — anh gán quyền sửa cho lao công thì lao công có quyền sửa; CEO bị bỏ quyền thì trên hệ thống cũng không hơn lao công.
+- Một chức năng (hành chính, kiểm soát...) là một nhóm quyền tính năng liên quan. Gán nhóm quyền đó cho user/nhóm nào thì user/nhóm đó thực hiện chức năng đó — không có đứa nào tên là hành chính cả.
+- Không hỏi "ai giữ chức danh nào", không ghi tên người hay chức danh vào luồng, quyền hay đặc tả. Khi chưa biết ai làm một việc, đề xuất cách làm theo phân quyền (quyền nào, gán cho user/nhóm nào) thay vì hỏi.
+- Mẫu tham khảo: Safin Core (quyền ứng dụng cấp theo user, token theo scope, phân quyền theo tính năng) và Synology (quyền theo user/nhóm trên từng thư mục, ứng dụng, dịch vụ).
+- Luồng duyệt: bước duyệt yêu cầu quyền duyệt theo tính năng; nếu chưa có user/nhóm nào giữ quyền đó thì chặn, không tự duyệt (fail-closed). Người đưa lên không tự duyệt việc của mình (maker-checker theo user).
+- **Báo cáo tham chiếu bắt buộc — đọc trước khi thiết kế hoặc review bất kỳ module phân quyền nào:** `~/workspace/your_files/treasury-agriseco/bao-cao-phan-quyen-chi-tiet.md` (29.708 từ, 05/12/2026). Báo cáo này là tài liệu gốc của mục này: nguyên tắc tuyệt đối (§1), mô hình Synology (§2), mô hình Safin Core (§3), so sánh (§4), mô hình đề xuất cho TLB gồm danh mục 53 quyền theo tính năng và 7 chức năng (§5), tính toán minh họa (§6), phản biện (§7), 8 ví dụ (§8), 4 mẫu biểu dùng ngay (§9), 10 câu hỏi mở (§10), bảng chú giải thuật ngữ (§11). Danh mục 53 quyền/7 chức năng là ví dụ áp dụng cho TLB — nguyên tắc và khung mô hình trong báo cáo áp dụng cho mọi app, không chỉ TLB. Khi làm việc về phân quyền, đọc báo cáo này trước, không làm từ trí nhớ.
+- **Thứ tự ưu tiên khi quyền xung đột (học Synology):** cấm tường minh thắng mọi cho phép; cho phép nhiều thắng cho phép ít; mặc định từ chối khi không được gán quyền nào. Thu hồi quyền bằng lệnh cấm là chắc chắn nhất.
+- **Quyền đặt tên theo quy tắc `<tinh_nang>.<hanh_dong>`** (ví dụ: `kho_tri_thuc.duyet`, `setting_ai.quan_tri`). Không có quyền chung chung "được dùng hệ thống".
+- **Quyền xem dữ liệu cũng gán theo user/nhóm, không theo title.** Trợ lý AI đọc dữ liệu qua danh mục dữ liệu cho AI (bộ lọc duy nhất = quyền user ∩ phạm vi token/key ∩ danh mục đã tích ∩ ứng dụng được phép ∩ công tắc ngắt khẩn cấp); tài liệu mức Mật và hồ sơ riêng bị khóa, không mở được.
+- **Tách hai tầng quản trị (học Lark, chốt 05/12/2026 — Đ-02 trong báo cáo LarkSuite):** Tầng 1 là Admin Console — quản trị hệ thống/tenant: quản lý user/nhóm, gán/thu hồi quyền, cài đặt hệ thống, xem nhật ký audit hệ thống (quyền `he_thong.*`). Tầng 2 là quản trị từng ứng dụng/luồng — quản trị viên luồng (process administrator): quản lý một luồng hoặc module cụ thể và dữ liệu của luồng đó (quyền `<tinh_nang>.quan_tri`, ví dụ `kho_tri_thuc.quan_tri`, `setting_ai.quan_tri`). Hai tầng tách hẳn: quản trị viên hệ thống KHÔNG tự động xem được dữ liệu nghiệp vụ (tờ trình, giao dịch, hợp đồng, lương, góp ý ẩn danh, nhật ký AI) nếu không có quyền xem dữ liệu đó; quản trị viên luồng KHÔNG quản lý được user/nhóm/quyền/cài đặt hệ thống. Mỗi luồng duyệt có quản trị viên luồng riêng (user/nhóm được gán quyền quản trị luồng đó). Tùy chọn khóa (học Lark): một luồng có thể khóa để quản trị viên hệ thống cũng không quản lý được luồng và dữ liệu của nó — chỉ quản trị viên luồng mới được.
+- **Chống tự cấp quyền:** user có quyền quản lý phân quyền không được gán thêm quyền cho chính mình và không được sửa quyền của nhóm quản trị hệ thống; cấp quyền quản trị phải qua phiếu đề nghị và được một user khác đã có quyền đó phê duyệt.
+- **Chống permission creep (quyền thừa tích lũy) và quyền tồn đọng:** quyền gán trực tiếp cho user phải có thời hạn (mặc định là tham số cấu hình); rà soát toàn bộ quyền hiệu lực mỗi quý; user nghỉ việc thì khóa tài khoản + gỡ khỏi mọi nhóm + thu hồi quyền gán trực tiếp và token/key ngay trong ngày.
+- **Kiểm thử bắt buộc:** module phân quyền phải có test tự động cho 12 kịch bản T1–T12 trong báo cáo (§5.9): không có quyền xem thì 404, không đủ quyền thao tác thì 403, maker-checker, chặn gửi duyệt khi trống quyền, cấm thắng cho phép, AI không phải cửa sau của phân quyền, quản trị hệ thống không mặc nhiên xem dữ liệu nghiệp vụ, chống tự cấp quyền, tài khoản bị khóa dùng phiên cũ thì 401, ẩn danh thật (không lưu danh tính ở bất kỳ đâu), Setting AI chỉ đổi được khi có quyền.
+- **Gọi skill này (mục Phân quyền) mỗi khi làm việc về phân quyền** — thiết kế, đặc tả, review code, viết test, rà soát quyền — không làm phân quyền ngoài skill. Quy trình thực thi là `workflows/04b-phan-quyen.md` (12 bước: đọc tài liệu tham chiếu → lập danh mục quyền → gom chức năng → cách gán/thu hồi → luồng duyệt fail-closed → tách hai tầng quản trị → phạm vi dữ liệu + danh mục dữ liệu cho AI → thứ tự ưu tiên → chống tự cấp quyền/permission creep → một lớp kiểm tra quyền + audit → test T1–T12 → review checklist), dùng 4 mẫu biểu `templates/PERMISSION-MATRIX.md`, `templates/FUNCTION-DEFINITION.md`, `templates/APPROVAL-FLOW-STEP.md`, `templates/PERMISSION-GRANT-REQUEST.md`.
+
 ## Tiếp tục dự án đang làm
 
 - Đọc PROJECT_CONTEXT.md và PROJECT_STATUS.md trước tiên và kiểm tra branch và commit hiện tại trước khi thay đổi bất cứ thứ gì.
@@ -82,6 +112,12 @@
 - Tầng 2 kiểm tra code có dễ đọc không, có trùng lặp không, có xử lý lỗi đầy đủ không, có log đúng cách không và có đúng quy ước của dự án không.
 - Reviewer không được là agent vừa viết code đó trong cùng một phiên nếu có thể tách agent. Nếu bắt buộc cùng agent thì chỉ được Comment, không được tự Approve.
 - Chỉ chuyển sang test tổng thể khi có Approve, hoặc khi vấn đề Critical và High đã sửa xong và review lại đạt.
+
+## Đồng bộ đặc tả khi đổi quyền hoặc menu
+
+- Khi đặc tả mới đổi quyền hoặc menu, đọc lại source code để kiểm tra phân quyền thật đang chạy, rồi cập nhật bảng ma trận menu và quyền ở đặc tả cũ cho khớp với đặc tả mới.
+- Ghi log thay đổi vào file tracking của dự án (progress.txt hoặc file tracking tương đương) để không mất ngữ cảnh.
+- Không để đặc tả cũ và đặc tả mới nói khác nhau về cùng một quyền hoặc menu. Quy tắc này lấy từ bài BA Zone, anh duyệt 11/12/2026.
 
 ## Baseline trước khi sửa
 
